@@ -1,0 +1,14 @@
+TraceForge task packs in packs/main and packs/alternate are derived from KVReplay
+0.3.1 and 0.3.0 batch summaries. Those summaries were produced from the public
+SemiAnalysis AgentX Weka trace dataset:
+
+  semianalysisai/cc-traces-weka-062126-256k
+  revision 8fecd2fc56694469f758f0afbbb6335ad3043740
+  https://huggingface.co/datasets/semianalysisai/cc-traces-weka-062126-256k/tree/8fecd2fc56694469f758f0afbbb6335ad3043740
+  License: Apache-2.0
+
+Only aggregate batch counts (requests, tokens, hits, zero outputs) are included in
+the task packs. Raw trace text is not included. Keep the source attribution and
+the dataset license with any public redistribution of the task packs.
+
+TraceForge code is licensed under Apache-2.0 (see LICENSE).

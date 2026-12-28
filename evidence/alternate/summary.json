@@ -1,0 +1,34 @@
+[
+  {
+    "run": "weights",
+    "task": "weights",
+    "kind": "reference",
+    "calls": 3,
+    "verdict": "pass",
+    "tail": "47f223e7995f5673ed1a9398ae4064ff8bf00c11c1aec5a3ee76ae70a094ab30"
+  },
+  {
+    "run": "paired",
+    "task": "paired",
+    "kind": "reference",
+    "calls": 3,
+    "verdict": "pass",
+    "tail": "72ce4c385badba1b5b56680ad59222d576c9193a5b755f0e5df6edc7cda1bdd9"
+  },
+  {
+    "run": "budget",
+    "task": "budget",
+    "kind": "reference",
+    "calls": 3,
+    "verdict": "pass",
+    "tail": "ec1b27a52724fceb6732a333e649864f2553500f7c49db2dbe581fea4505e784"
+  },
+  {
+    "run": "negative",
+    "task": "budget",
+    "kind": "calibration",
+    "calls": 2,
+    "verdict": "partial",
+    "tail": "44c2475e10b4ffbf52fb0df8332680937778098b2f52d4192220560b892815e2"
+  }
+]

@@ -1,0 +1,391 @@
+{
+  "status": "pass",
+  "score": 14,
+  "maximum": 14,
+  "actual": {
+    "status": "pass",
+    "checks": [
+      {
+        "field": "columns",
+        "good": 1,
+        "total": 1,
+        "example": null
+      },
+      {
+        "field": "unique_keys",
+        "good": 1,
+        "total": 1,
+        "example": null
+      },
+      {
+        "field": "batches",
+        "good": 16,
+        "total": 16,
+        "example": null
+      },
+      {
+        "field": "total_tokens",
+        "good": 16,
+        "total": 16,
+        "example": null
+      },
+      {
+        "field": "weighted_pct",
+        "good": 16,
+        "total": 16,
+        "example": null
+      },
+      {
+        "field": "macro_pct",
+        "good": 16,
+        "total": 16,
+        "example": null
+      },
+      {
+        "field": "bias_pp",
+        "good": 16,
+        "total": 16,
+        "example": null
+      }
+    ],
+    "rows": [
+      {
+        "capacity": 262144,
+        "policy": "lru",
+        "batches": 51,
+        "total_tokens": 6891228864,
+        "weighted_pct": 55.01844891274242,
+        "macro_pct": 52.85410071503387,
+        "bias_pp": -2.1643481977085486
+      },
+      {
+        "capacity": 262144,
+        "policy": "priority",
+        "batches": 51,
+        "total_tokens": 6891228864,
+        "weighted_pct": 55.01844891274242,
+        "macro_pct": 52.85410071503387,
+        "bias_pp": -2.1643481977085486
+      },
+      {
+        "capacity": 262144,
+        "policy": "slru",
+        "batches": 51,
+        "total_tokens": 6891228864,
+        "weighted_pct": 55.38782094351293,
+        "macro_pct": 53.229285688721305,
+        "bias_pp": -2.158535254791623
+      },
+      {
+        "capacity": 262144,
+        "policy": "tlru",
+        "batches": 51,
+        "total_tokens": 6891228864,
+        "weighted_pct": 55.03018139204265,
+        "macro_pct": 52.909410919182854,
+        "bias_pp": -2.120770472859796
+      },
+      {
+        "capacity": 524288,
+        "policy": "lru",
+        "batches": 51,
+        "total_tokens": 6891228864,
+        "weighted_pct": 81.03003255588871,
+        "macro_pct": 79.49562152389429,
+        "bias_pp": -1.5344110319944235
+      },
+      {
+        "capacity": 524288,
+        "policy": "priority",
+        "batches": 51,
+        "total_tokens": 6891228864,
+        "weighted_pct": 81.03003255588871,
+        "macro_pct": 79.49562152389429,
+        "bias_pp": -1.5344110319944235
+      },
+      {
+        "capacity": 524288,
+        "policy": "slru",
+        "batches": 51,
+        "total_tokens": 6891228864,
+        "weighted_pct": 81.34181764420936,
+        "macro_pct": 79.7459146792621,
+        "bias_pp": -1.595902964947257
+      },
+      {
+        "capacity": 524288,
+        "policy": "tlru",
+        "batches": 51,
+        "total_tokens": 6891228864,
+        "weighted_pct": 81.14337779741457,
+        "macro_pct": 79.62251087609172,
+        "bias_pp": -1.520866921322849
+      },
+      {
+        "capacity": 1048576,
+        "policy": "lru",
+        "batches": 51,
+        "total_tokens": 6891228864,
+        "weighted_pct": 94.31589192972129,
+        "macro_pct": 93.65111532916512,
+        "bias_pp": -0.6647766005561664
+      },
+      {
+        "capacity": 1048576,
+        "policy": "priority",
+        "batches": 51,
+        "total_tokens": 6891228864,
+        "weighted_pct": 94.31589192972129,
+        "macro_pct": 93.65111532916512,
+        "bias_pp": -0.6647766005561664
+      },
+      {
+        "capacity": 1048576,
+        "policy": "slru",
+        "batches": 51,
+        "total_tokens": 6891228864,
+        "weighted_pct": 93.78554448775887,
+        "macro_pct": 93.24544164300191,
+        "bias_pp": -0.5401028447569587
+      },
+      {
+        "capacity": 1048576,
+        "policy": "tlru",
+        "batches": 51,
+        "total_tokens": 6891228864,
+        "weighted_pct": 94.31886289475584,
+        "macro_pct": 93.67663692912532,
+        "bias_pp": -0.6422259656305158
+      },
+      {
+        "capacity": 2097152,
+        "policy": "lru",
+        "batches": 51,
+        "total_tokens": 6891228864,
+        "weighted_pct": 95.79367538474484,
+        "macro_pct": 95.27760413789423,
+        "bias_pp": -0.5160712468506148
+      },
+      {
+        "capacity": 2097152,
+        "policy": "priority",
+        "batches": 51,
+        "total_tokens": 6891228864,
+        "weighted_pct": 95.79367538474484,
+        "macro_pct": 95.27760413789423,
+        "bias_pp": -0.5160712468506148
+      },
+      {
+        "capacity": 2097152,
+        "policy": "slru",
+        "batches": 51,
+        "total_tokens": 6891228864,
+        "weighted_pct": 95.10810407471615,
+        "macro_pct": 94.77873220903942,
+        "bias_pp": -0.32937186567673393
+      },
+      {
+        "capacity": 2097152,
+        "policy": "tlru",
+        "batches": 51,
+        "total_tokens": 6891228864,
+        "weighted_pct": 95.72328236637709,
+        "macro_pct": 95.2396918530779,
+        "bias_pp": -0.4835905132991911
+      }
+    ]
+  },
+  "control": {
+    "status": "pass",
+    "checks": [
+      {
+        "field": "columns",
+        "good": 1,
+        "total": 1,
+        "example": null
+      },
+      {
+        "field": "unique_keys",
+        "good": 1,
+        "total": 1,
+        "example": null
+      },
+      {
+        "field": "batches",
+        "good": 16,
+        "total": 16,
+        "example": null
+      },
+      {
+        "field": "total_tokens",
+        "good": 16,
+        "total": 16,
+        "example": null
+      },
+      {
+        "field": "weighted_pct",
+        "good": 16,
+        "total": 16,
+        "example": null
+      },
+      {
+        "field": "macro_pct",
+        "good": 16,
+        "total": 16,
+        "example": null
+      },
+      {
+        "field": "bias_pp",
+        "good": 16,
+        "total": 16,
+        "example": null
+      }
+    ],
+    "rows": [
+      {
+        "capacity": 262151,
+        "policy": "lru",
+        "batches": 51,
+        "total_tokens": 6034575,
+        "weighted_pct": 89.0911953203001,
+        "macro_pct": 89.0583982649037,
+        "bias_pp": -0.032797055396400765
+      },
+      {
+        "capacity": 262151,
+        "policy": "priority",
+        "batches": 51,
+        "total_tokens": 6034575,
+        "weighted_pct": 89.26336983134686,
+        "macro_pct": 89.2349496746268,
+        "bias_pp": -0.02842015672005971
+      },
+      {
+        "capacity": 262151,
+        "policy": "slru",
+        "batches": 51,
+        "total_tokens": 6034575,
+        "weighted_pct": 89.42010000704275,
+        "macro_pct": 89.41135104910705,
+        "bias_pp": -0.00874895793569408
+      },
+      {
+        "capacity": 262151,
+        "policy": "tlru",
+        "batches": 51,
+        "total_tokens": 6034575,
+        "weighted_pct": 70.99961472017499,
+        "macro_pct": 70.99961289311818,
+        "bias_pp": -1.8270568062916936e-06
+      },
+      {
+        "capacity": 524295,
+        "policy": "lru",
+        "batches": 51,
+        "total_tokens": 6034575,
+        "weighted_pct": 89.0911953203001,
+        "macro_pct": 89.0583982649037,
+        "bias_pp": -0.032797055396400765
+      },
+      {
+        "capacity": 524295,
+        "policy": "priority",
+        "batches": 51,
+        "total_tokens": 6034575,
+        "weighted_pct": 89.26336983134686,
+        "macro_pct": 89.2349496746268,
+        "bias_pp": -0.02842015672005971
+      },
+      {
+        "capacity": 524295,
+        "policy": "slru",
+        "batches": 51,
+        "total_tokens": 6034575,
+        "weighted_pct": 89.42010000704275,
+        "macro_pct": 89.41135104910705,
+        "bias_pp": -0.00874895793569408
+      },
+      {
+        "capacity": 524295,
+        "policy": "tlru",
+        "batches": 51,
+        "total_tokens": 6034575,
+        "weighted_pct": 70.99961472017499,
+        "macro_pct": 70.99961289311818,
+        "bias_pp": -1.8270568062916936e-06
+      },
+      {
+        "capacity": 1048583,
+        "policy": "lru",
+        "batches": 51,
+        "total_tokens": 6034575,
+        "weighted_pct": 89.0911953203001,
+        "macro_pct": 89.0583982649037,
+        "bias_pp": -0.032797055396400765
+      },
+      {
+        "capacity": 1048583,
+        "policy": "priority",
+        "batches": 51,
+        "total_tokens": 6034575,
+        "weighted_pct": 89.26336983134686,
+        "macro_pct": 89.2349496746268,
+        "bias_pp": -0.02842015672005971
+      },
+      {
+        "capacity": 1048583,
+        "policy": "slru",
+        "batches": 51,
+        "total_tokens": 6034575,
+        "weighted_pct": 89.42010000704275,
+        "macro_pct": 89.41135104910705,
+        "bias_pp": -0.00874895793569408
+      },
+      {
+        "capacity": 1048583,
+        "policy": "tlru",
+        "batches": 51,
+        "total_tokens": 6034575,
+        "weighted_pct": 70.99961472017499,
+        "macro_pct": 70.99961289311818,
+        "bias_pp": -1.8270568062916936e-06
+      },
+      {
+        "capacity": 2097159,
+        "policy": "lru",
+        "batches": 51,
+        "total_tokens": 6034575,
+        "weighted_pct": 100.0,
+        "macro_pct": 100.0,
+        "bias_pp": 0.0
+      },
+      {
+        "capacity": 2097159,
+        "policy": "priority",
+        "batches": 51,
+        "total_tokens": 6034575,
+        "weighted_pct": 100.0,
+        "macro_pct": 100.0,
+        "bias_pp": 0.0
+      },
+      {
+        "capacity": 2097159,
+        "policy": "slru",
+        "batches": 51,
+        "total_tokens": 6034575,
+        "weighted_pct": 100.0,
+        "macro_pct": 100.0,
+        "bias_pp": 0.0
+      },
+      {
+        "capacity": 2097159,
+        "policy": "tlru",
+        "batches": 51,
+        "total_tokens": 6034575,
+        "weighted_pct": 70.99961472017499,
+        "macro_pct": 70.99961289311818,
+        "bias_pp": -1.8270568062916936e-06
+      }
+    ]
+  }
+}

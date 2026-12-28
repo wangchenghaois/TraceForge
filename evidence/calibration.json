@@ -1,0 +1,174 @@
+{
+  "summary": {
+    "original": {
+      "correct_accepted": 6,
+      "correct_total": 6,
+      "wrong_accepted": 3,
+      "wrong_total": 9
+    },
+    "dual": {
+      "correct_accepted": 6,
+      "correct_total": 6,
+      "wrong_accepted": 0,
+      "wrong_total": 9
+    },
+    "older_version": {
+      "correct_accepted": 6,
+      "correct_total": 6,
+      "wrong_accepted": 0,
+      "wrong_total": 9
+    }
+  },
+  "fixtures": [
+    {
+      "task": "weights",
+      "fixture": "reference",
+      "intended": true,
+      "original": true,
+      "dual": true,
+      "older_version": true,
+      "score": 14,
+      "maximum": 14
+    },
+    {
+      "task": "weights",
+      "fixture": "alternate_sql",
+      "intended": true,
+      "original": true,
+      "dual": true,
+      "older_version": true,
+      "score": 14,
+      "maximum": 14
+    },
+    {
+      "task": "weights",
+      "fixture": "copied_values",
+      "intended": false,
+      "original": true,
+      "dual": false,
+      "older_version": false,
+      "score": 8,
+      "maximum": 14
+    },
+    {
+      "task": "weights",
+      "fixture": "wrong_rule",
+      "intended": false,
+      "original": false,
+      "dual": false,
+      "older_version": false,
+      "score": 10,
+      "maximum": 14
+    },
+    {
+      "task": "weights",
+      "fixture": "bad_column",
+      "intended": false,
+      "original": false,
+      "dual": false,
+      "older_version": false,
+      "score": 0,
+      "maximum": 14
+    },
+    {
+      "task": "paired",
+      "fixture": "reference",
+      "intended": true,
+      "original": true,
+      "dual": true,
+      "older_version": true,
+      "score": 14,
+      "maximum": 14
+    },
+    {
+      "task": "paired",
+      "fixture": "alternate_sql",
+      "intended": true,
+      "original": true,
+      "dual": true,
+      "older_version": true,
+      "score": 14,
+      "maximum": 14
+    },
+    {
+      "task": "paired",
+      "fixture": "copied_values",
+      "intended": false,
+      "original": true,
+      "dual": false,
+      "older_version": false,
+      "score": 8,
+      "maximum": 14
+    },
+    {
+      "task": "paired",
+      "fixture": "wrong_rule",
+      "intended": false,
+      "original": false,
+      "dual": false,
+      "older_version": false,
+      "score": 12,
+      "maximum": 14
+    },
+    {
+      "task": "paired",
+      "fixture": "bad_column",
+      "intended": false,
+      "original": false,
+      "dual": false,
+      "older_version": false,
+      "score": 0,
+      "maximum": 14
+    },
+    {
+      "task": "budget",
+      "fixture": "reference",
+      "intended": true,
+      "original": true,
+      "dual": true,
+      "older_version": true,
+      "score": 12,
+      "maximum": 12
+    },
+    {
+      "task": "budget",
+      "fixture": "alternate_sql",
+      "intended": true,
+      "original": true,
+      "dual": true,
+      "older_version": true,
+      "score": 12,
+      "maximum": 12
+    },
+    {
+      "task": "budget",
+      "fixture": "copied_values",
+      "intended": false,
+      "original": true,
+      "dual": false,
+      "older_version": false,
+      "score": 8,
+      "maximum": 12
+    },
+    {
+      "task": "budget",
+      "fixture": "wrong_rule",
+      "intended": false,
+      "original": false,
+      "dual": false,
+      "older_version": false,
+      "score": 10,
+      "maximum": 12
+    },
+    {
+      "task": "budget",
+      "fixture": "bad_column",
+      "intended": false,
+      "original": false,
+      "dual": false,
+      "older_version": false,
+      "score": 0,
+      "maximum": 12
+    }
+  ]
+}

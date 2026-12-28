@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>TraceForge · 任务回放</title>
+<style>
+:root{--ink:#152e31;--sub:#53696b;--mint:#d9f5e9;--green:#036d56;--line:#d6e1dd;--rust:#a34222;--paper:#f4f7f5;--mono:Consolas,"SFMono-Regular",monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif}button,select{font:inherit;color:inherit;cursor:pointer}button{background:white;border:1px solid var(--line);border-radius:7px;padding:8px 13px}button:disabled{opacity:.45;cursor:auto}button:focus-visible,summary:focus-visible{outline:3px solid #289bb7;outline-offset:2px}button:not(:disabled):hover{border-color:var(--green);color:var(--green)}h1,h2,h3,p{margin:0}h1{font-size:clamp(22px,3vw,32px);letter-spacing:-.02em}h2{font-size:18px}h3{font-size:14px}code,pre,.num{font-family:var(--mono);font-variant-numeric:tabular-nums}.frame{width:min(1320px,94%);margin:auto}
+header{background:#122e30;color:white}.row,header .frame,.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header .frame{min-height:68px;padding:12px 0}.brand{display:flex;align-items:center;gap:11px;font:600 23px var(--mono);letter-spacing:-1px}.brand svg{width:32px}.topsub{color:#b1cfcb;font-size:13px}.dot{display:inline-block;width:8px;height:8px;background:#75e9b9;border-radius:50%;margin-right:8px}.layout{display:grid;grid-template-columns:272px minmax(0,1fr);gap:28px;margin-top:26px;margin-bottom:34px}
+aside{min-width:0}.small,small{font-size:13px;color:var(--sub);line-height:1.6}.label{font-size:12px;font-weight:650;letter-spacing:.08em;color:var(--sub)}#runs{display:grid;gap:8px;margin:12px 0 18px}.run{width:100%;display:block;text-align:left;border-radius:10px;padding:13px 15px}.run b{display:block;margin:4px 0;font-size:15px}.run.active{background:#e3f6ef;border-color:#128063;box-shadow:inset 3px 0 0 #128063}.badge{font-size:12px;display:inline-flex;align-items:center;white-space:nowrap;border-radius:5px;padding:2px 7px;background:var(--mint);color:#02654a;font-weight:600}.warn{color:var(--rust);background:#ffecdf}.muted{background:#ecf1f0;color:var(--sub)}.context{border-top:1px solid var(--line);padding-top:14px;overflow-wrap:anywhere}.panel{min-width:0;background:white;border:1px solid var(--line);border-radius:13px;padding:22px;margin-bottom:14px}.intro{padding:2px 0 18px}.intro p{margin-top:6px;max-width:890px;color:#3c5759}.score{font-size:17px;letter-spacing:.01em;padding:4px 10px}
+#steps{display:flex;gap:7px;overflow-x:auto;padding:12px 0 3px}#steps button{flex:none;background:#f5f8f7;font-size:14px}#steps button.active{background:var(--ink);color:white;border-color:var(--ink)}#steps button i{font:13px var(--mono);opacity:.8;padding-right:8px}.nav{gap:6px}.nav button{padding:4px 11px;font-size:14px}.nav span{margin:0 5px}.tool{color:var(--green);font:600 15px var(--mono)}
+pre{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;padding:15px 18px;border-radius:8px;background:#183539;color:#e0f4f2;margin:10px 0 0;line-height:1.55;tab-size:2}details{margin:12px 0 0}summary{font-size:14px;cursor:pointer;font-weight:600;color:#14614f}.tables{overflow-x:auto;margin-top:10px}table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}td,th{text-align:right;border-bottom:1px solid #e6edeb;padding:8px 12px;font-variant-numeric:tabular-nums}td:first-child,th:first-child{text-align:left}th{font:600 13px var(--mono);background:#f1f6f4;color:#415f60}tr:hover td{background:#f3f8f6}
+.note{margin-top:13px;padding:12px 15px;border-left:3px solid #128063;background:#f0faf6;border-radius:0 6px 6px 0;overflow-wrap:anywhere}.note.warn{background:#fff5ec;border-color:#da7944}.checkset{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.checkset span{font:13px/1.7 var(--mono);padding:3px 8px}.line{padding-top:14px;margin-top:15px;border-top:1px solid var(--line)}.wide{overflow-wrap:anywhere}footer{text-align:center;color:var(--sub);font-size:12px;padding:0 0 25px}.hint{margin:11px 0;color:var(--sub);font-size:13px}
+@media(max-width:850px){.layout{grid-template-columns:1fr;gap:12px;margin-top:14px}#runs{display:flex;overflow-x:auto;margin:6px 0}.run{min-width:221px;max-width:260px;padding:10px 13px}.context{display:none}.panel{padding:15px}.intro{padding:3px 0 13px}header .frame{min-height:56px}.brand{font-size:21px}.topsub{font-size:12px}.frame{width:93%}.intro p{font-size:14px}td,th{padding:7px}.score{font-size:14px}.nav{gap:3px}.nav button{padding:4px 7px}}
+</style>
+</head>
+<body>
+<header><div class="frame"><div class="brand"><svg viewBox="0 0 32 32" fill="none" stroke="#8cf4c7" stroke-width="3" aria-hidden="true"><path d="M2 6h28M8 15h16M14 24h10m0 0-4-4m4 4-4 4M8 6v18h6"/></svg>TraceForge</div><span class="topsub"><span class="dot"></span>离线回放 &nbsp; / &nbsp; <span id="count"></span></span></div></header>
+<main class="frame layout"><aside><div class="row"><h2>运行记录</h2><span id="amount" class="small"></span></div><div id="runs" aria-label="选择轨迹"></div>
+<div class="context small" id="context"></div></aside>
+<section style="min-width:0"><div id="intro" class="intro"></div>
+<div class="panel"><div class="row"><h2>执行步骤</h2><div class="nav"><button id="prev">上一步</button><span id="idx" class="small num"></span><button id="next">下一步</button></div></div>
+<div id="steps"></div></div><div id="detail" aria-live="polite"></div>
+<div class="panel"><details style="margin:0"><summary>任务约定、环境与输入指纹</summary><div id="meta" class="small wide"></div></details></div></section></main>
+<footer>TraceForge · 报告生成时已逐步复算。浏览本页不会执行 SQL。</footer>
+<script id="data" type="application/json">/*RECORDS*/</script>
+<script>
+const $=id=>document.getElementById(id);
+const all=JSON.parse($('data').textContent);
+const labels={agent:'Agent 实跑',reference:'参考示范',human:'人工操作',calibration:'评分校准',pass:'通过',partial:'部分完成',failed:'失败',inspect:'检查材料',query:'查询数据',submit:'提交验算'};
+const show=v=>typeof v==='number'?v.toLocaleString('en-US',{maximumFractionDigits:6}):v===null?'NULL':String(v);
+function add(parent,tag,txt,cls=''){
+ const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;parent.appendChild(n);return n;
+}
+function clear(id){$(id).replaceChildren();return $(id)}
+const badge=(parent,status)=>add(parent,'span',labels[status],status==='pass'?'badge':'badge warn');
+const finalOf=r=>r.events.filter(e=>e.action.tool==='submit').at(-1).result;
+function table(box,rows){
+ if(!rows.length){add(box,'p','查询未返回记录。','hint');return}
+ const t=add(add(box,'div',undefined,'tables'),'table'), h=add(add(t,'thead'),'tr');
+ const cols=Object.keys(rows[0]);cols.forEach(c=>add(h,'th',c));const body=add(t,'tbody');
+ rows.forEach(row=>{const tr=add(body,'tr');cols.forEach(k=>add(tr,'td',show(row[k])))});
+}
+function score(box,title,part){
+ const h=add(box,'div',undefined,'row line'); add(h,'h3',title);badge(h,part.status);
+ if(part.error){add(box,'div',part.error,'note warn');return}
+ const chips=add(box,'div',undefined,'checkset');
+ for(const c of part.checks){
+  add(chips,'span',c.field+' '+c.good+'/'+c.total,'badge '+(c.good===c.total?'':'warn'));
+  if(c.example){const e=c.example;add(box,'div',c.field+' · '+e.key.join(' / ')+'　实际 '+show(e.got)+'　应为 '+show(e.expected),'note warn')}
+ }
+ if(part.checks.some(c=>c.good<c.total&&!c.example))add(box,'p','请核对列名、主键、缺失行和重复行。','hint');
+}
+function plotBudget(box,rows){
+ if(!rows.length||!rows.every(r=>Number.isFinite(r.capacity)&&Number.isFinite(r.pooled_capacity)))return;
+ const n=rows.filter(r=>r.capacity!==r.pooled_capacity).length;
+ add(box,'div','按组验收与只看总体，'+n+' / '+rows.length+' 种策略的容量选择不同。表中 0 代表没有达标容量。','note');
+}
+let ri=0, si=0;
+function selectRun(index){
+ ri=index;
+ const r=all[ri], m=r.manifest, h=r.header, q=m.tasks[h.task], f=finalOf(r);
+ const box=clear('intro'), line=add(box,'div',undefined,'row');
+ add(line,'h1',q.title);const s=badge(line,f.status);s.textContent+='　'+f.score+' / '+f.maximum;s.classList.add('score');
+ add(box,'p',q.goal);
+ const ctx=clear('context');add(ctx,'strong','输入材料');add(ctx,'p',m.source);add(ctx,'p',show(m.rows)+' 行 · '+m.input,'hint');
+ add(ctx,'strong','记录来源');add(ctx,'p',h.actor);
+ add(ctx,'p','每项检查须整列通过才得 1 分。总分包含原表与合成对照表。','hint');
+ if(h.kind==='agent'&&h.actor.includes('developer run'))add(ctx,'p','开发者运行已接触参考示范，不能作为盲测成绩。','hint');
+ const meta=clear('meta');
+ for(const txt of [m.source,m.rights,q.contract,'要求输出　'+q.columns.join(' · '),h.actor,
+   '预算　'+h.max_calls+' 步，至多 '+h.max_submits+' 次提交',
+   '环境　'+Object.entries(h.environment).map(([k,v])=>k+' '+v).join(' / '),
+   '输入 SHA-256　'+m.sha256,'末步 SHA-256　'+r.tail]) add(meta,'p',txt,'hint');
+ [...$('runs').children].forEach((btn,i)=>{btn.classList.toggle('active',i===index);btn.setAttribute('aria-pressed',i===index)});
+ const strip=clear('steps');
+ r.events.forEach((ev,i)=>{const b=add(strip,'button');add(b,'i',String(i+1).padStart(2,'0'));add(b,'span',labels[ev.action.tool]);b.onclick=()=>step(i)});
+ step(r.events.length-1);
+}
+function step(index){
+ const r=all[ri];if(index<0||index>=r.events.length)return;
+ si=index;const ev=r.events[index],a=ev.action,y=ev.result;
+ $('prev').disabled=!index;$('next').disabled=index===r.events.length-1;
+ $('idx').textContent=(index+1)+' / '+r.events.length;
+ [...$('steps').children].forEach((b,i)=>{b.classList.toggle('active',i===index);b.setAttribute('aria-pressed',i===index)});
+ const active=$('steps').children[index];$('steps').scrollLeft=Math.max(0,active.offsetLeft-$('steps').children[0].offsetLeft-50);
+ const block=add(clear('detail'),'div',undefined,'panel'), h=add(block,'div',undefined,'row');
+ add(h,'h2',labels[a.tool]);add(h,'span',a.tool,'tool');
+ if(a.tool==='inspect'){
+  add(block,'p',y.rows+' 条批次记录，'+y.policies.length+' 种策略，'+y.capacities.length+' 档容量。','note');
+  add(block,'p','数据表 '+y.table+' · 首行样例','hint');table(block,[y.example]);
+  add(block,'p','任务约定','line label');add(block,'p',y.task.contract,'hint');
+  add(block,'pre',y.task.columns.join('  '));
+ }else if(a.tool==='query'){
+  add(block,'pre',a.sql);
+  if(y.error)add(block,'p',y.error,'note warn');
+  else {add(block,'p',y.count+' 行'+(y.truncated?' · 仅展示前 16 行':''),'hint');table(block,y.preview)}
+ }else{
+  const d=add(block,'details');add(d,'summary','展开本次提交的 SQL');add(d,'pre',a.sql);
+  if(y.actual.status==='pass'&&r.header.task==='budget')plotBudget(block,y.actual.rows);
+  score(block,'原始批次表',y.actual);
+  if(y.actual.rows.length)table(block,y.actual.rows);
+  score(block,'合成对照表',y.control);
+  add(block,'p','用同一条 SQL 重算修改后的批次、容量和命中量，检查查询能否随输入变化。','hint');
+  if(y.control.rows.length){const c=add(block,'details');add(c,'summary','查看对照表产物');table(c,y.control.rows)}
+ }
+ const raw=add(block,'details',undefined,'line');add(raw,'summary','查看完整事件 JSON');add(raw,'pre',JSON.stringify(ev,null,2));
+}
+$('count').textContent=all.length+' 条轨迹已复算';
+$('amount').textContent=new Set(all.map(r=>r.header.task)).size+' 个任务';
+all.forEach((r,i)=>{
+ const h=r.header,b=add($('runs'),'button',undefined,'run'),row=add(b,'div',undefined,'row');
+ add(row,'span',labels[h.kind],'small');badge(row,finalOf(r).status);
+ add(b,'b',r.manifest.tasks[h.task].title);add(b,'span',r.events.length+' 步 · '+r.manifest.source.split(' / ')[0],'small');
+ b.onclick=()=>selectRun(i);
+});
+$('prev').onclick=()=>step(si-1);$('next').onclick=()=>step(si+1);
+document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowLeft')step(si-1);if(e.key==='ArrowRight')step(si+1)});
+selectRun(0);
+</script></body></html>

@@ -1,0 +1,68 @@
+{
+  "schema": "traceforge/1",
+  "source": "KVReplay 0.3.1 / AgentX Weka 256k · CPU 仿真批次汇总",
+  "rights": "本地验证。对外发布前请核实汇总表授权与原数据许可。",
+  "input": "batches.csv",
+  "sha256": "763cb43b012ca28b1fbc569fbb59c89878da4b5ebcf41990871ef042edcc25e7",
+  "rows": 816,
+  "threshold": 94.0,
+  "tasks": {
+    "weights": {
+      "title": "批均值偏差审计",
+      "goal": "逐容量、逐策略合并全部批次。报告批次数、总输入 token、加权命中率、各批命中率的算术均值和偏差（算术均值减加权值，单位为百分点）。",
+      "keys": [
+        "capacity",
+        "policy"
+      ],
+      "columns": [
+        "capacity",
+        "policy",
+        "batches",
+        "total_tokens",
+        "weighted_pct",
+        "macro_pct",
+        "bias_pp"
+      ],
+      "contract": "输入是 batches 表，每行是一批冷启动仿真记录。split 由 batch 的首个连字符前缀得到。命中率以百分数计，按 100 × 总 hits / 总 tokens 计算。请提交一条只读 SQLite 查询，输出下列全部列，列、行顺序不限。所有整数精确匹配，百分数及百分点的绝对容差均为 0.000001。同一 SQL 还会在变更批次和命中量的校准表上运行。",
+      "deliverable": "answer.sql",
+      "rubric": "recompute/1"
+    },
+    "paired": {
+      "title": "同批次策略对照",
+      "goal": "在每个 split 和容量内按 batch 配对 SLRU 与 LRU。报告批次数、SLRU 严格胜出的批次数、平局数、总体命中率差（SLRU 减 LRU，百分点）及损失最大的批次（按 SLRU 命中量减 LRU 命中量升序，平局按 batch 字典序取首项）。",
+      "keys": [
+        "split",
+        "capacity"
+      ],
+      "columns": [
+        "split",
+        "capacity",
+        "pairs",
+        "wins",
+        "ties",
+        "delta_pp",
+        "worst_batch"
+      ],
+      "contract": "输入是 batches 表，每行是一批冷启动仿真记录。split 由 batch 的首个连字符前缀得到。命中率以百分数计，按 100 × 总 hits / 总 tokens 计算。请提交一条只读 SQLite 查询，输出下列全部列，列、行顺序不限。所有整数精确匹配，百分数及百分点的绝对容差均为 0.000001。同一 SQL 还会在变更批次和命中量的校准表上运行。",
+      "deliverable": "answer.sql",
+      "rubric": "recompute/1"
+    },
+    "budget": {
+      "title": "分组容量决策",
+      "goal": "每种策略选出使 dev、cal、hold 三组各自命中率均不低于 94% 的最小容量。若无解，capacity 填 0，并在已测最大容量上报告瓶颈。输出该档最低的分组命中率及其分组名，并列按分组名字典序取首项。另报只检查总体命中率时选出的最小容量，无解填 0。",
+      "keys": [
+        "policy"
+      ],
+      "columns": [
+        "policy",
+        "capacity",
+        "worst_split",
+        "min_pct",
+        "pooled_capacity"
+      ],
+      "contract": "输入是 batches 表，每行是一批冷启动仿真记录。split 由 batch 的首个连字符前缀得到。命中率以百分数计，按 100 × 总 hits / 总 tokens 计算。请提交一条只读 SQLite 查询，输出下列全部列，列、行顺序不限。所有整数精确匹配，百分数及百分点的绝对容差均为 0.000001。同一 SQL 还会在变更批次和命中量的校准表上运行。",
+      "deliverable": "answer.sql",
+      "rubric": "recompute/1"
+    }
+  }
+}

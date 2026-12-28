@@ -1,0 +1,4 @@
+* text=auto eol=lf
+**/batches.csv -text
+*.whl binary
+*.png binary

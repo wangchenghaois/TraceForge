@@ -1,0 +1,159 @@
+{
+  "status": "partial",
+  "score": 10,
+  "maximum": 12,
+  "actual": {
+    "status": "partial",
+    "checks": [
+      {
+        "field": "columns",
+        "good": 1,
+        "total": 1,
+        "example": null
+      },
+      {
+        "field": "unique_keys",
+        "good": 1,
+        "total": 1,
+        "example": null
+      },
+      {
+        "field": "capacity",
+        "good": 1,
+        "total": 4,
+        "example": {
+          "key": [
+            "lru"
+          ],
+          "got": 1048576,
+          "expected": 2097152
+        }
+      },
+      {
+        "field": "worst_split",
+        "good": 4,
+        "total": 4,
+        "example": null
+      },
+      {
+        "field": "min_pct",
+        "good": 1,
+        "total": 4,
+        "example": {
+          "key": [
+            "lru"
+          ],
+          "got": 92.09895208370126,
+          "expected": 95.37736784055708
+        }
+      },
+      {
+        "field": "pooled_capacity",
+        "good": 4,
+        "total": 4,
+        "example": null
+      }
+    ],
+    "rows": [
+      {
+        "policy": "lru",
+        "capacity": 1048576,
+        "worst_split": "hold",
+        "min_pct": 92.09895208370126,
+        "pooled_capacity": 1048576
+      },
+      {
+        "policy": "priority",
+        "capacity": 1048576,
+        "worst_split": "hold",
+        "min_pct": 92.09895208370126,
+        "pooled_capacity": 1048576
+      },
+      {
+        "policy": "slru",
+        "capacity": 2097152,
+        "worst_split": "hold",
+        "min_pct": 94.44729093960198,
+        "pooled_capacity": 2097152
+      },
+      {
+        "policy": "tlru",
+        "capacity": 1048576,
+        "worst_split": "hold",
+        "min_pct": 92.54936376706924,
+        "pooled_capacity": 1048576
+      }
+    ]
+  },
+  "control": {
+    "status": "pass",
+    "checks": [
+      {
+        "field": "columns",
+        "good": 1,
+        "total": 1,
+        "example": null
+      },
+      {
+        "field": "unique_keys",
+        "good": 1,
+        "total": 1,
+        "example": null
+      },
+      {
+        "field": "capacity",
+        "good": 4,
+        "total": 4,
+        "example": null
+      },
+      {
+        "field": "worst_split",
+        "good": 4,
+        "total": 4,
+        "example": null
+      },
+      {
+        "field": "min_pct",
+        "good": 4,
+        "total": 4,
+        "example": null
+      },
+      {
+        "field": "pooled_capacity",
+        "good": 4,
+        "total": 4,
+        "example": null
+      }
+    ],
+    "rows": [
+      {
+        "policy": "lru",
+        "capacity": 2097159,
+        "worst_split": "cal",
+        "min_pct": 100.0,
+        "pooled_capacity": 2097159
+      },
+      {
+        "policy": "priority",
+        "capacity": 2097159,
+        "worst_split": "cal",
+        "min_pct": 100.0,
+        "pooled_capacity": 2097159
+      },
+      {
+        "policy": "slru",
+        "capacity": 2097159,
+        "worst_split": "cal",
+        "min_pct": 100.0,
+        "pooled_capacity": 2097159
+      },
+      {
+        "policy": "tlru",
+        "capacity": 0,
+        "worst_split": "cal",
+        "min_pct": 70.99959221793978,
+        "pooled_capacity": 0
+      }
+    ]
+  }
+}

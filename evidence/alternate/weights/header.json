@@ -1,0 +1,15 @@
+{
+  "task": "weights",
+  "kind": "reference",
+  "actor": "Python reference · SQL v1",
+  "environment": {
+    "python": "3.12.14",
+    "sqlite": "3.53.1",
+    "traceforge": "0.1.0",
+    "system": "Windows",
+    "arch": "AMD64"
+  },
+  "manifest_sha256": "08a9875cfb6540788658af00ab74b054da0a6cfe7e635b4a667a35169a3fe9e4",
+  "max_calls": 12,
+  "max_submits": 3
+}

@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "traceforge-kvbench"
+version = "0.1.0"
+description = "Replayable, automatically checked SQL agent tasks for cache experiments"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+traceforge = "traceforge.__main__:cli"
+
+[tool.setuptools]
+packages = ["traceforge"]
+
+[tool.setuptools.package-data]
+traceforge = ["viewer.html"]
