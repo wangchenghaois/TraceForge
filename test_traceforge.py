@@ -201,8 +201,8 @@ class Recording(unittest.TestCase):
         self.assertEqual([x["verdict"] for x in summary], ["pass"]*3+["partial"])
 
     def test_archived_traces(self):
-        archive = list((BASE/"evidence").glob("*/*/header.json"))
-        self.assertGreaterEqual(len(archive), 11)
+        archive = list((BASE/"evidence").rglob("header.json"))
+        self.assertGreaterEqual(len(archive), 18)
         for file in archive:
             with self.subTest(file=file):
                 replay(file.parent)

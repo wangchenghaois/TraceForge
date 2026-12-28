@@ -1,0 +1,17 @@
+{
+  "model": "qwen3.5:4b",
+  "turn": 4,
+  "parse_retries": 0,
+  "prompt_tokens": 3742,
+  "output_tokens": 732,
+  "elapsed_s": 70.38,
+  "tool_errors": [],
+  "task": "budget",
+  "run": "evidence\\local-qwen\\qwen3-5-4b\\budget",
+  "calls": 4,
+  "submits": 3,
+  "status": "partial",
+  "score": 5,
+  "maximum": 12,
+  "tail": "454c8b959741126081230287977979ebe95686a0981686c3a1e3da94d0c6550f"
+}

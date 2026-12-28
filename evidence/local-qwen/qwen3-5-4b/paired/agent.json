@@ -1,0 +1,17 @@
+{
+  "model": "qwen3.5:4b",
+  "turn": 4,
+  "parse_retries": 0,
+  "prompt_tokens": 3661,
+  "output_tokens": 881,
+  "elapsed_s": 80.76,
+  "tool_errors": [],
+  "task": "paired",
+  "run": "evidence\\local-qwen\\qwen3-5-4b\\paired",
+  "calls": 4,
+  "submits": 3,
+  "status": "failed",
+  "score": 0,
+  "maximum": 14,
+  "tail": "903e0c0b7ee53687d0f9b877b81e84af6f25e088bbd10749102c371f99bbc10a"
+}

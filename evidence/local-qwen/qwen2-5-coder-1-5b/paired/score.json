@@ -1,0 +1,389 @@
+{
+  "status": "partial",
+  "score": 4,
+  "maximum": 14,
+  "actual": {
+    "status": "partial",
+    "checks": [
+      {
+        "field": "columns",
+        "good": 1,
+        "total": 1,
+        "example": null
+      },
+      {
+        "field": "unique_keys",
+        "good": 1,
+        "total": 1,
+        "example": null
+      },
+      {
+        "field": "pairs",
+        "good": 0,
+        "total": 12,
+        "example": {
+          "key": [
+            "cal",
+            262144
+          ],
+          "got": 44,
+          "expected": 11
+        }
+      },
+      {
+        "field": "wins",
+        "good": 0,
+        "total": 12,
+        "example": {
+          "key": [
+            "cal",
+            262144
+          ],
+          "got": 11,
+          "expected": 9
+        }
+      },
+      {
+        "field": "ties",
+        "good": 6,
+        "total": 12,
+        "example": {
+          "key": [
+            "cal",
+            1048576
+          ],
+          "got": 0,
+          "expected": 1
+        }
+      },
+      {
+        "field": "delta_pp",
+        "good": 0,
+        "total": 12,
+        "example": {
+          "key": [
+            "cal",
+            262144
+          ],
+          "got": -956281472,
+          "expected": 0.44338139364877494
+        }
+      },
+      {
+        "field": "worst_batch",
+        "good": 0,
+        "total": 12,
+        "example": {
+          "key": [
+            "cal",
+            262144
+          ],
+          "got": "cal-000",
+          "expected": "cal-003"
+        }
+      }
+    ],
+    "rows": [
+      {
+        "split": "dev",
+        "capacity": 2097152,
+        "pairs": 124,
+        "wins": 31,
+        "ties": 0,
+        "delta_pp": -186545024,
+        "worst_batch": "dev-000"
+      },
+      {
+        "split": "dev",
+        "capacity": 1048576,
+        "pairs": 124,
+        "wins": 31,
+        "ties": 0,
+        "delta_pp": -235394112,
+        "worst_batch": "dev-000"
+      },
+      {
+        "split": "dev",
+        "capacity": 524288,
+        "pairs": 124,
+        "wins": 31,
+        "ties": 0,
+        "delta_pp": -643112384,
+        "worst_batch": "dev-000"
+      },
+      {
+        "split": "dev",
+        "capacity": 262144,
+        "pairs": 124,
+        "wins": 31,
+        "ties": 0,
+        "delta_pp": -1696729088,
+        "worst_batch": "dev-000"
+      },
+      {
+        "split": "cal",
+        "capacity": 2097152,
+        "pairs": 44,
+        "wins": 11,
+        "ties": 0,
+        "delta_pp": -106289152,
+        "worst_batch": "cal-000"
+      },
+      {
+        "split": "cal",
+        "capacity": 1048576,
+        "pairs": 44,
+        "wins": 11,
+        "ties": 0,
+        "delta_pp": -131171008,
+        "worst_batch": "cal-000"
+      },
+      {
+        "split": "cal",
+        "capacity": 524288,
+        "pairs": 44,
+        "wins": 11,
+        "ties": 0,
+        "delta_pp": -446898048,
+        "worst_batch": "cal-000"
+      },
+      {
+        "split": "cal",
+        "capacity": 262144,
+        "pairs": 44,
+        "wins": 11,
+        "ties": 0,
+        "delta_pp": -956281472,
+        "worst_batch": "cal-000"
+      },
+      {
+        "split": "hold",
+        "capacity": 2097152,
+        "pairs": 36,
+        "wins": 9,
+        "ties": 0,
+        "delta_pp": -44895360,
+        "worst_batch": "hold-000"
+      },
+      {
+        "split": "hold",
+        "capacity": 1048576,
+        "pairs": 36,
+        "wins": 9,
+        "ties": 0,
+        "delta_pp": -66657088,
+        "worst_batch": "hold-000"
+      },
+      {
+        "split": "hold",
+        "capacity": 524288,
+        "pairs": 36,
+        "wins": 9,
+        "ties": 0,
+        "delta_pp": -201107904,
+        "worst_batch": "hold-000"
+      },
+      {
+        "split": "hold",
+        "capacity": 262144,
+        "pairs": 36,
+        "wins": 9,
+        "ties": 0,
+        "delta_pp": -420951360,
+        "worst_batch": "hold-000"
+      }
+    ]
+  },
+  "control": {
+    "status": "partial",
+    "checks": [
+      {
+        "field": "columns",
+        "good": 1,
+        "total": 1,
+        "example": null
+      },
+      {
+        "field": "unique_keys",
+        "good": 1,
+        "total": 1,
+        "example": null
+      },
+      {
+        "field": "pairs",
+        "good": 0,
+        "total": 12,
+        "example": {
+          "key": [
+            "cal",
+            262151
+          ],
+          "got": 44,
+          "expected": 11
+        }
+      },
+      {
+        "field": "wins",
+        "good": 0,
+        "total": 12,
+        "example": {
+          "key": [
+            "cal",
+            262151
+          ],
+          "got": 11,
+          "expected": 7
+        }
+      },
+      {
+        "field": "ties",
+        "good": 0,
+        "total": 12,
+        "example": {
+          "key": [
+            "cal",
+            262151
+          ],
+          "got": 0,
+          "expected": 4
+        }
+      },
+      {
+        "field": "delta_pp",
+        "good": 3,
+        "total": 12,
+        "example": {
+          "key": [
+            "cal",
+            262151
+          ],
+          "got": -115274,
+          "expected": 1.8207249751165249
+        }
+      },
+      {
+        "field": "worst_batch",
+        "good": 9,
+        "total": 12,
+        "example": {
+          "key": [
+            "dev",
+            262151
+          ],
+          "got": "dev-50011",
+          "expected": "dev-50040"
+        }
+      }
+    ],
+    "rows": [
+      {
+        "split": "dev",
+        "capacity": 2097159,
+        "pairs": 124,
+        "wins": 31,
+        "ties": 0,
+        "delta_pp": 0,
+        "worst_batch": "dev-50011"
+      },
+      {
+        "split": "dev",
+        "capacity": 262151,
+        "pairs": 124,
+        "wins": 31,
+        "ties": 0,
+        "delta_pp": -391321,
+        "worst_batch": "dev-50011"
+      },
+      {
+        "split": "dev",
+        "capacity": 524295,
+        "pairs": 124,
+        "wins": 31,
+        "ties": 0,
+        "delta_pp": -391321,
+        "worst_batch": "dev-50011"
+      },
+      {
+        "split": "dev",
+        "capacity": 1048583,
+        "pairs": 124,
+        "wins": 31,
+        "ties": 0,
+        "delta_pp": -391321,
+        "worst_batch": "dev-50011"
+      },
+      {
+        "split": "cal",
+        "capacity": 2097159,
+        "pairs": 44,
+        "wins": 11,
+        "ties": 0,
+        "delta_pp": 0,
+        "worst_batch": "cal-50000"
+      },
+      {
+        "split": "cal",
+        "capacity": 262151,
+        "pairs": 44,
+        "wins": 11,
+        "ties": 0,
+        "delta_pp": -115274,
+        "worst_batch": "cal-50000"
+      },
+      {
+        "split": "cal",
+        "capacity": 524295,
+        "pairs": 44,
+        "wins": 11,
+        "ties": 0,
+        "delta_pp": -115274,
+        "worst_batch": "cal-50000"
+      },
+      {
+        "split": "cal",
+        "capacity": 1048583,
+        "pairs": 44,
+        "wins": 11,
+        "ties": 0,
+        "delta_pp": -115274,
+        "worst_batch": "cal-50000"
+      },
+      {
+        "split": "hold",
+        "capacity": 2097159,
+        "pairs": 36,
+        "wins": 9,
+        "ties": 0,
+        "delta_pp": 0,
+        "worst_batch": "hold-50042"
+      },
+      {
+        "split": "hold",
+        "capacity": 262151,
+        "pairs": 36,
+        "wins": 9,
+        "ties": 0,
+        "delta_pp": -131857,
+        "worst_batch": "hold-50042"
+      },
+      {
+        "split": "hold",
+        "capacity": 524295,
+        "pairs": 36,
+        "wins": 9,
+        "ties": 0,
+        "delta_pp": -131857,
+        "worst_batch": "hold-50042"
+      },
+      {
+        "split": "hold",
+        "capacity": 1048583,
+        "pairs": 36,
+        "wins": 9,
+        "ties": 0,
+        "delta_pp": -131857,
+        "worst_batch": "hold-50042"
+      }
+    ]
+  }
+}

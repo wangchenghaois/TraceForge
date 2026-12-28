@@ -1,0 +1,17 @@
+{
+  "model": "qwen3.5:4b",
+  "turn": 2,
+  "parse_retries": 0,
+  "prompt_tokens": 1090,
+  "output_tokens": 116,
+  "elapsed_s": 14.04,
+  "tool_errors": [],
+  "task": "weights",
+  "run": "evidence\\local-qwen\\qwen3-5-4b\\weights",
+  "calls": 2,
+  "submits": 1,
+  "status": "pass",
+  "score": 14,
+  "maximum": 14,
+  "tail": "d4f2966db6213aab6dc2d3c5f80e241b29057377e3344efa3e30eff6b71c897a"
+}

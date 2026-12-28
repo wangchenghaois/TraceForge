@@ -1,0 +1,17 @@
+{
+  "model": "qwen2.5-coder:1.5b",
+  "turn": 4,
+  "parse_retries": 0,
+  "prompt_tokens": 4172,
+  "output_tokens": 372,
+  "elapsed_s": 8.0,
+  "tool_errors": [],
+  "task": "budget",
+  "run": "evidence\\local-qwen\\qwen2-5-coder-1-5b\\budget",
+  "calls": 4,
+  "submits": 3,
+  "status": "failed",
+  "score": 0,
+  "maximum": 12,
+  "tail": "883d02d4bf8860f021572e5c762a0a565f4a836e48ca2fd188f7d9a515b77dc5"
+}

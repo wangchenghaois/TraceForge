@@ -1,0 +1,1 @@
+SELECT policy, capacity, split, CAST(SUM(CASE WHEN hits >= 94 THEN 1 ELSE 0 END) AS REAL) * 100 / SUM(tokens) AS min_pct, capacity AS pooled_capacity FROM batches WHERE policy IN ('dev', 'cal', 'hold') GROUP BY policy, capacity ORDER BY min_pct ASC LIMIT 1

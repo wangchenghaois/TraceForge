@@ -1,0 +1,17 @@
+{
+  "model": "qwen2.5-coder:1.5b",
+  "turn": 5,
+  "parse_retries": 0,
+  "prompt_tokens": 7114,
+  "output_tokens": 456,
+  "elapsed_s": 11.14,
+  "tool_errors": [],
+  "task": "paired",
+  "run": "evidence\\local-qwen\\qwen2-5-coder-1-5b\\paired",
+  "calls": 5,
+  "submits": 3,
+  "status": "partial",
+  "score": 4,
+  "maximum": 14,
+  "tail": "83b32e7251be2890efa19dfb897689989379226ef1d4f6029f32375727a22aca"
+}

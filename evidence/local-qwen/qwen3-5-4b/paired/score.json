@@ -1,0 +1,17 @@
+{
+  "status": "failed",
+  "score": 0,
+  "maximum": 14,
+  "actual": {
+    "status": "failed",
+    "error": "ambiguous column name: split",
+    "checks": [],
+    "rows": []
+  },
+  "control": {
+    "status": "failed",
+    "error": "ambiguous column name: split",
+    "checks": [],
+    "rows": []
+  }
+}

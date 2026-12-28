@@ -1,0 +1,15 @@
+{
+  "task": "paired",
+  "kind": "agent",
+  "actor": "Ollama qwen2.5-coder:1.5b / local / temperature 0 seed 42 / tool loop, no human help / max 12 calls, 3 submits",
+  "environment": {
+    "python": "3.14.7",
+    "sqlite": "3.50.4",
+    "traceforge": "0.1.0",
+    "system": "Windows",
+    "arch": "AMD64"
+  },
+  "manifest_sha256": "64c8c87a158a5fc5837790d62a29e89b01824897be214483b81298e37924071a",
+  "max_calls": 12,
+  "max_submits": 3
+}

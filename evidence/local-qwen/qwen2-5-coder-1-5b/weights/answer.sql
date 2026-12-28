@@ -1,0 +1,1 @@
+SELECT capacity, policy, SUM(hits) AS total_hits, SUM(tokens) AS total_tokens, SUM(hits) * 100 / SUM(tokens) AS weighted_pct, AVG(hits) * 100 / SUM(tokens) AS macro_pct, AVG(hits) * 100 / SUM(tokens) - SUM(hits) * 100 / SUM(tokens) AS bias_pp FROM batches GROUP BY capacity, policy ORDER BY capacity, policy

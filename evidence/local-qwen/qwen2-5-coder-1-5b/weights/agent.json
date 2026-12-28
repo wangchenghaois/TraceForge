@@ -1,0 +1,17 @@
+{
+  "model": "qwen2.5-coder:1.5b",
+  "turn": 5,
+  "parse_retries": 0,
+  "prompt_tokens": 8312,
+  "output_tokens": 380,
+  "elapsed_s": 11.84,
+  "tool_errors": [],
+  "task": "weights",
+  "run": "evidence\\local-qwen\\qwen2-5-coder-1-5b\\weights",
+  "calls": 5,
+  "submits": 3,
+  "status": "partial",
+  "score": 4,
+  "maximum": 14,
+  "tail": "acf3eb46a00155ca1eb754bbf8940a19feb300c0f13657460779afdd492e62e6"
+}

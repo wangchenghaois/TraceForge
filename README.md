@@ -4,7 +4,7 @@
 
 TraceForge 面向课题 **8.1 构建 Agent 长程推理数据的开源工具** 做一个可复现的本地原型：它固定起始材料与任务约定，记录每一步工具调用和环境反馈，用独立的 Python 计算核对提交的 SQL，并把同一条 SQL 放到改动过的对照表上复查，以识别“只对原表有效”的硬编码答案。
 
-> 当前状态：`0.1.0` 本地原型。它还不是独立模型基线，也不含真实 SGLang 服务的命中率结果。任务包来源与许可证见 `NOTICE`。
+> 当前状态：`0.1.0` 本地原型。含一次可回放的本地小模型工具调用基线（见 `evidence/local-qwen/SUMMARY.md`），但它不是独立来源留出集，也不是主办方评测，且不含真实 SGLang 服务的命中率结果。任务包来源与许可证见 `NOTICE`。
 
 ## 一个具体例子
 
@@ -92,14 +92,17 @@ python -m traceforge report runs/report.html runs/my-run
 
 | 检查 | 结果 | 复现方式 |
 | --- | --- | --- |
-| 单元测试 | 22 项通过，45 个子测试通过 | `python -m unittest -v` 或 `python -m pytest -q` |
+| 单元测试 | 22 项通过，51 个子测试通过 | `python -m unittest -v` 或 `python -m pytest -q` |
 | 参考解与另一套 SQL | 两个任务包（`main` / `alternate`）各 3 个任务全部 `pass` | `python -m unittest -v` |
 | 评分器校准（15 个事先标注样例） | 6 个正确解全部被接受；只验原表时 9 个错例有 3 个被误收；加对照表复算后 9 个错例全部被识别，6 个正确解仍全部通过 | `python calibration.py` |
 | 另一版批次表单表核对 | 6 个正确解通过，9 个错例全部被拒绝 | `python calibration.py`（`older_version`） |
-| 存档运行回放 | `evidence/` 下 12 条运行全部复算一致 | `python -m unittest -v`、`test_archived_traces` |
+| 存档运行回放 | `evidence/` 下 18 条运行全部复算一致 | `python -m unittest -v`、`test_archived_traces` |
 | 固定答案重试 | 先提交抄录数字得 `partial`，再提交 SQL 得 `pass` | `evidence/reference/correction` |
+| 本地小模型工具调用基线（2 个模型 × 3 个任务） | 6 次中 1 次完全 `pass`（`qwen3.5:4b` 的 `weights`）；其余为 3 次 `partial`、2 次 `failed`；6 次均可回放 | `python agent_baseline.py --out evidence/local-qwen`，说明见 `evidence/local-qwen/SUMMARY.md` |
 
 存档中的 `evidence/codex/` 是交互式开发者运行（`kind=agent`，执行者注明此前接触过参考示范），**不是盲测成绩**；`evidence/reference/` 是 Python 参考示范；`evidence/alternate/` 是在另一版汇总表上的参考示范；`evidence/calibration.json` 是上述 15 个样例的逐项记录。
+
+`evidence/local-qwen/` 是本地 Ollama 中 `qwen2.5-coder:1.5b` 与 `qwen3.5:4b` 的真实工具调用基线（`kind=agent`，固定 `temperature=0`、`seed=42`、12 次调用 / 3 次提交预算，无人工改 SQL）。它们只跑现有任务包，**不是独立来源留出集，也不是盲测或官方成绩**；逐任务结果、模型摘要和失败类型见 `evidence/local-qwen/SUMMARY.md`。
 
 ## 目录结构
 
@@ -113,9 +116,10 @@ traceforge/
   report.py     离线 HTML 报告生成
   viewer.html   报告页面模板
 packs/          两个已固定的任务包及其 manifest
-evidence/       参考解、错例、修正轨迹、交互运行与校准记录
+evidence/       参考解、错例、修正轨迹、交互运行、校准记录与本地模型基线
 runs/quick/     一次本地 demo 产物（可重新生成）
 calibration.py  15 个标注样例的评分器校准
+agent_baseline.py  通过 Ollama 运行的本地小模型工具调用基线
 test_traceforge.py
 ```
 
@@ -124,7 +128,7 @@ test_traceforge.py
 - `packs/main` 来自 **KVReplay 0.3.1 / AgentX Weka 256k** 的 CPU 仿真批次汇总，共 816 行、51 个批次、4 档容量 × 4 种策略；`packs/alternate` 来自 **KVReplay 0.3.0** 的同类汇总。两者共用同一批原始会话，不能当作独立留出集。
 - 原始 AgentX 数据为 SemiAnalysis `cc-traces-weka-062126-256k`（revision `8fecd2fc56694469f758f0afbbb6335ad3043740`，数据集许可证为 Apache-2.0）；本仓库只包含聚合后的批次计数，不含原始轨迹文本，归属和许可证见 `NOTICE`。
 - 任务包 `manifest.json` 的 `rights` 字段保留了构建时的本地验证声明；进一步再分发时仍应保留 `NOTICE` 中的来源与许可证说明。
-- 这里验证的是单机原型：任务约定、重置、轨迹回放、评分器和换表复算。还没有独立来源的新工作空间、独立模型基线或主办方隐藏集评测；这些是下一阶段工作。
+- 这里验证的是单机原型：任务约定、重置、轨迹回放、评分器、换表复算，以及一次本地小模型基线。还没有独立来源的新工作空间、独立来源留出集或主办方隐藏集评测；这些是下一阶段工作。
 - 备选课题 3.2 的 KVReplay 项目在其独立目录中，当前只有 CPU 仿真结果，尚未与真实 SGLang 服务校准，不能把 CPU 仿真当成真机成绩。
 
 ## 许可证

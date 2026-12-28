@@ -1,0 +1,137 @@
+{
+  "status": "failed",
+  "score": 0,
+  "maximum": 12,
+  "actual": {
+    "status": "failed",
+    "checks": [
+      {
+        "field": "columns",
+        "good": 0,
+        "total": 1,
+        "example": null
+      },
+      {
+        "field": "unique_keys",
+        "good": 0,
+        "total": 1,
+        "example": null
+      },
+      {
+        "field": "capacity",
+        "good": 0,
+        "total": 4,
+        "example": {
+          "key": [
+            "lru"
+          ],
+          "got": null,
+          "expected": 2097152
+        }
+      },
+      {
+        "field": "worst_split",
+        "good": 0,
+        "total": 4,
+        "example": {
+          "key": [
+            "lru"
+          ],
+          "got": null,
+          "expected": "hold"
+        }
+      },
+      {
+        "field": "min_pct",
+        "good": 0,
+        "total": 4,
+        "example": {
+          "key": [
+            "lru"
+          ],
+          "got": null,
+          "expected": 95.37475844416784
+        }
+      },
+      {
+        "field": "pooled_capacity",
+        "good": 0,
+        "total": 4,
+        "example": {
+          "key": [
+            "lru"
+          ],
+          "got": null,
+          "expected": 1048576
+        }
+      }
+    ],
+    "rows": []
+  },
+  "control": {
+    "status": "failed",
+    "checks": [
+      {
+        "field": "columns",
+        "good": 0,
+        "total": 1,
+        "example": null
+      },
+      {
+        "field": "unique_keys",
+        "good": 0,
+        "total": 1,
+        "example": null
+      },
+      {
+        "field": "capacity",
+        "good": 0,
+        "total": 4,
+        "example": {
+          "key": [
+            "lru"
+          ],
+          "got": null,
+          "expected": 2097159
+        }
+      },
+      {
+        "field": "worst_split",
+        "good": 0,
+        "total": 4,
+        "example": {
+          "key": [
+            "lru"
+          ],
+          "got": null,
+          "expected": "cal"
+        }
+      },
+      {
+        "field": "min_pct",
+        "good": 0,
+        "total": 4,
+        "example": {
+          "key": [
+            "lru"
+          ],
+          "got": null,
+          "expected": 100.0
+        }
+      },
+      {
+        "field": "pooled_capacity",
+        "good": 0,
+        "total": 4,
+        "example": {
+          "key": [
+            "lru"
+          ],
+          "got": null,
+          "expected": 2097159
+        }
+      }
+    ],
+    "rows": []
+  }
+}
